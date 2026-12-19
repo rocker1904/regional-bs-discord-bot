@@ -8,7 +8,14 @@ import userAgent from './userAgent';
  * role updater and the score feed) must share one instance — otherwise each
  * would track the limit independently and they could collectively overshoot the
  * API's buckets.
+ *
+ * Pinned to the PPv3 realm (id 2), the ranking scoresaber.com shows. Unscoped
+ * requests get the API's default realm (Default, id 1), which still accepts scores
+ * and so silently diverges from the site. When ScoreSaber opens a new realm, check
+ * `/api/v2/realms` and update this.
  */
-const scoreSaber = new ScoreSaberClient({userAgent});
+const PPV3_REALM_ID = 2;
+
+const scoreSaber = new ScoreSaberClient({userAgent, realmId: PPV3_REALM_ID});
 
 export default scoreSaber;
